@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-pickup: var(--pickup);
+  --color-dropoff: var(--dropoff);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+  --background: oklch(98% 0.005 240);
+  --foreground: oklch(15% 0.015 240);
+
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(15% 0.015 240);
+
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(15% 0.015 240);
+
+  --primary: oklch(18% 0.015 240);
+  --primary-foreground: oklch(98% 0.005 240);
+
+  --secondary: oklch(94% 0.01 240);
+  --secondary-foreground: oklch(18% 0.015 240);
+
+  --muted: oklch(92% 0.01 240);
+  --muted-foreground: oklch(45% 0.015 240);
+
+  --accent: oklch(76% 0.16 75); /* Uber Gold */
+  --accent-foreground: oklch(15% 0.015 240);
+
+  --pickup: oklch(76% 0.16 75); /* Gold */
+  --dropoff: oklch(70% 0.19 200); /* Cyan */
+
+  --border: oklch(88% 0.01 240);
+  --input: oklch(88% 0.01 240);
+  --ring: oklch(18% 0.015 240);
+
+  --radius: 0.85rem;
+}
+
+/* Light-Dark manual override class or prefers-color-scheme */
+.dark {
+  --background: oklch(10% 0.012 240); /* Deep blue-tinted dark Slate, avoids pure black */
+  --foreground: oklch(95% 0.008 240);
+
+  --card: oklch(13% 0.015 240);
+  --card-foreground: oklch(95% 0.008 240);
+
+  --popover: oklch(13% 0.015 240);
+  --popover-foreground: oklch(95% 0.008 240);
+
+  --primary: oklch(95% 0.008 240);
+  --primary-foreground: oklch(10% 0.012 240);
+
+  --secondary: oklch(17% 0.015 240);
+  --secondary-foreground: oklch(95% 0.008 240);
+
+  --muted: oklch(16% 0.015 240);
+  --muted-foreground: oklch(65% 0.015 240);
+
+  --accent: oklch(76% 0.16 75);
+  --accent-foreground: oklch(98% 0.005 240);
+
+  --pickup: oklch(76% 0.16 75);
+  --dropoff: oklch(70% 0.19 200);
+
+  --border: oklch(18% 0.015 240);
+  --input: oklch(18% 0.015 240);
+  --ring: oklch(95% 0.008 240);
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Glassmorphism premium utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.04);
+}
+
+.dark .glass-panel {
+  background: rgba(13, 17, 28, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 20px 0 rgba(15, 23, 42, 0.03);
+}
+
+.dark .glass-card {
+  background: rgba(20, 26, 40, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Glow effects */
+.glow-accent {
+  box-shadow: 0 0 40px -10px oklch(76% 0.16 75 / 0.15);
+}
+.dark .glow-accent {
+  box-shadow: 0 0 50px -12px oklch(76% 0.16 75 / 0.3);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
